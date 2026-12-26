@@ -9,6 +9,10 @@ A dark, glassmorphic Windows desktop diagnostic tool built with **Python**, **py
 
 Grab the standalone executable from the **[Latest Release](https://github.com/syedfaizan52/lag-hunter-pro/releases/latest)**, download **`LagHunterPro.exe`**, and double-click to run on Windows 10/11.
 
+> **Notes:**
+> - **Windows SmartScreen:** Because the executable is unsigned, Windows Defender SmartScreen may show an *"Unknown publisher"* prompt on first launch—click **More info → Run anyway**.
+> - **WebView2 Runtime:** Requires the **Microsoft Edge WebView2 Runtime** (preinstalled on Windows 11 and most updated Windows 10 PCs).
+
 ## Features
 
 - **Glassmorphic HUD Dashboard:** Live KPI cards for CPU Load (with real-time clock speed in MHz), Memory %, Peak GPU %, Timer Jitter (ms), and Disk Queue Wait (ms), paired with a smooth Chart.js stream.
@@ -31,8 +35,6 @@ git clone [https://github.com/syedfaizan52/lag-hunter-pro.git](https://github.co
 cd lag-hunter-pro
 py -3.11 -m pip install psutil pywebview
 py -3.11 lag_hunter_v3.py
-
-
 Wait a few seconds for the top bar to switch from Scanning hardware... to your detected CPU, RAM, and GPU adapter count.
 
 Open Settings & GPU Labels to adjust alert thresholds or rename GPU LUIDs, then click Save All Settings.
@@ -42,12 +44,10 @@ Click Start Recording, use your PC normally until lag occurs, and check Spikes &
 Click Stop Recording to save the session (and auto-open lag_report.html if enabled).
 
 Build Your Own .exe
-
 Bash
-
 py -3.11 -m pip install pyinstaller
 py -3.11 -m PyInstaller --noconsole --onefile --name "LagHunterPro" lag_hunter_v3.py
-The executable will be created at dist\LagHunterPro.exe
+The executable will be created at dist\LagHunterPro.exe.
 
 License
 This project is licensed under the MIT License — see the LICENSE file for details.
