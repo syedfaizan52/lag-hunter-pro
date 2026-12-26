@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+lag_hunter_config.json
+lag_report*.html
+*.csv
