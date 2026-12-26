@@ -31,3 +31,23 @@ git clone [https://github.com/syedfaizan52/lag-hunter-pro.git](https://github.co
 cd lag-hunter-pro
 py -3.11 -m pip install psutil pywebview
 py -3.11 lag_hunter_v3.py
+
+
+Wait a few seconds for the top bar to switch from Scanning hardware... to your detected CPU, RAM, and GPU adapter count.
+
+Open Settings & GPU Labels to adjust alert thresholds or rename GPU LUIDs, then click Save All Settings.
+
+Click Start Recording, use your PC normally until lag occurs, and check Spikes & Culprits to act on or inspect the top apps.
+
+Click Stop Recording to save the session (and auto-open lag_report.html if enabled).
+
+Build Your Own .exe
+
+Bash
+
+py -3.11 -m pip install pyinstaller
+py -3.11 -m PyInstaller --noconsole --onefile --name "LagHunterPro" lag_hunter_v3.py
+The executable will be created at dist\LagHunterPro.exe
+
+License
+This project is licensed under the MIT License — see the LICENSE file for details.
