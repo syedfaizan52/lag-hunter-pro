@@ -1,89 +1,33 @@
-# 🎯 Lag Hunter Pro
+# Lag Hunter Pro v3.0
 
-**Dynamic PC Lag & Culprit Process Monitor (GUI Edition)** — A lightweight, dark-mode Windows desktop utility built in Python that monitors hidden performance bottlenecks in real time and pinpoints the exact processes causing stutters, frame drops, or UI freezes.
+[![Download Latest Release](https://img.shields.io/badge/Download-LagHunterPro.exe%20v3.0-00f0ff?style=for-the-badge&logo=windows)](https://github.com/syedfaizan52/lag-hunter-pro/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 
-No code editing required. Customize alert thresholds, sampling rates, and GPU adapter names directly from the graphical interface.
+A dark, glassmorphic Windows desktop diagnostic tool built with **Python**, **pywebview** (Edge WebView2), and **Chart.js** to catch PC lag spikes, micro-stutters, and culprit processes in real time—with zero code editing required.
 
----
+## Quick Download (No Python Needed)
 
-## ✨ Features
+Grab the standalone executable from the **[Latest Release](https://github.com/syedfaizan52/lag-hunter-pro/releases/latest)**, download **`LagHunterPro.exe`**, and double-click to run on Windows 10/11.
 
-- **Automatic Hardware Detection:** Dynamically scans and displays your CPU, RAM capacity & speed, storage drives (NVMe / SATA HDD), and all GPU adapters.
-- **Multi-GPU Adapter Tracking:** Separately monitors every active Windows GPU Engine LUID (ideal for dual-GPU laptops like AMD Vega + Radeon RX or Intel + NVIDIA).
-- **Live Telemetry Dashboard:** Real-time KPI cards (CPU, RAM, Peak GPU, Timer Jitter, Disk Wait) and a smooth scrolling canvas chart.
-- **Culprit Process Logging:** Automatically flags CPU spikes, RAM pressure, GPU saturation, disk queue stalls, and scheduler/DPC timer jitter—recording the exact top `.exe` processes active during each lag event.
-- **Customizable GUI Settings:** Adjust all alert thresholds and sampling intervals with sliders, rename GPU LUIDs to friendly names, and persist settings automatically to `lag_hunter_config.json`.
-- **One-Click Reports & Exports:**
-  - **HTML Report (`lag_report.html`):** Interactive dark-mode Chart.js report with system specs, automated root-cause diagnosis, and flagged spike table.
-  - **CSV Export:** Save raw telemetry samples for spreadsheet analysis or comparing runs over time.
+## Features
 
----
+- **Glassmorphic HUD Dashboard:** Live KPI cards for CPU Load (with real-time clock speed in MHz), Memory %, Peak GPU %, Timer Jitter (ms), and Disk Queue Wait (ms), paired with a smooth Chart.js stream.
+- **Persistent GPU Pipe:** Keeps a single hidden PowerShell session alive via stdin/stdout (`PersistentGPUWorker`) to poll Windows GPU Engine LUID counters without repeatedly spawning `powershell.exe`.
+- **Grouped Culprit Processes + One-Click Actions:** Aggregates multi-process apps (such as `brave.exe` or `chrome.exe`) into a single row showing instance count, combined CPU %, and RAM MB, with **Low Prio**, **Folder**, and **Kill** buttons directly in the **Spikes & Culprits** tab.
+- **Live Settings & GPU Label Mapper:** Customize CPU, RAM, GPU, Jitter, Disk Wait thresholds, and sampling interval with sliders, and rename detected GPU LUIDs directly in the GUI. Settings persist to `lag_hunter_config.json`.
+- **Session History:** Automatically saves session snapshots to `sessions/` as JSON so you can compare past runs (samples, spike counts, peak CPU/GPU/jitter) inside the **Session History** tab.
+- **One-Click Exports:** Generate a standalone Chart.js diagnostic report (`lag_report.html`) or export raw telemetry (including CPU MHz and per-GPU utilization) to CSV.
 
-## 📋 Requirements
+## Requirements (Running from Source)
 
-- **OS:** Windows 10 or Windows 11
-- **Python:** Python 3.8+
-- **Dependency:** `psutil`
+- **Windows 10 / 11** with Microsoft Edge WebView2 runtime (preinstalled on Windows 11)
+- **Python 3.11+**
+- Python packages: `psutil`, `pywebview`
+
+## Installation & Usage (from Source)
 
 ```bash
-pip install psutil
-```
-
-*(Note: If you have multiple Python versions installed, use `py -3.11 -m pip install psutil`.)*
-
----
-
-## 🚀 Quick Start
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/syedfaizan52/lag-hunter-pro.git
-   cd lag-hunter-pro
-   ```
-
-2. Install the dependency:
-   ```bash
-   pip install psutil
-   ```
-
-3. Run the application:
-   ```bash
-   python lag_hunter_pro.py
-   ```
-   *(Tip: Run as Administrator if Windows GPU engine counters return empty. If you have multiple Python versions, run `py -3.11 lag_hunter_pro.py`.)*
-
----
-
-## 🖥️ How to Use
-
-1. **LIVE MONITOR tab:** Click **▶ START RECORDING** and use your PC normally (browsing, video playback, gaming, etc.).
-2. **SPIKES & CULPRITS tab:** Review every flagged event with its timestamp, trigger reason, metrics, and top culprit processes.
-3. **SETTINGS & GPU LABELS tab:** Tune alert thresholds with sliders, raise or lower the sampling interval (e.g., `2.0s` for lower overhead), or give custom friendly names to detected GPU LUIDs. Click **💾 SAVE ALL SETTINGS** to apply immediately.
-4. **Stop & Export:** Click **⏹ STOP RECORDING** to automatically generate and open `lag_report.html`, or click **💾 CSV** to export raw logs.
-
----
-
-## 📁 Project Structure
-
-```text
-lag-hunter-pro/
-├── lag_hunter_pro.py        # Main GUI application
-├── lag_hunter_config.json   # Auto-generated user settings (ignored by git)
-├── lag_report.html          # Generated interactive HTML report (ignored by git)
-├── .gitignore
-└── README.md
-```
-
----
-
-## 🛠️ Roadmap
-
-- [ ] Per-GPU dedicated VRAM tracking
-- [ ] System tray minimization mode
-- [ ] Standalone `.exe` release build via PyInstaller
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+git clone [https://github.com/syedfaizan52/lag-hunter-pro.git](https://github.com/syedfaizan52/lag-hunter-pro.git)
+cd lag-hunter-pro
+py -3.11 -m pip install psutil pywebview
+py -3.11 lag_hunter_v3.py
